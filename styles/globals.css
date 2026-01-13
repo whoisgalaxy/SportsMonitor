@@ -1,0 +1,144 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --gov-green: #00ff41;
+  --gov-amber: #ffbf00;
+  --gov-red: #ff0040;
+  --gov-blue: #0080ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #0a0c0a;
+  color: #c0c0c0;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+/* Scanline effect */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 2px,
+    rgba(0, 0, 0, 0.15) 2px,
+    rgba(0, 0, 0, 0.15) 4px
+  );
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* CRT glow effect */
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(ellipse at center, transparent 0%, rgba(0,0,0,0.3) 100%);
+  pointer-events: none;
+  z-index: 9998;
+}
+
+@layer components {
+  .status-indicator {
+    @apply w-2 h-2 rounded-full;
+  }
+  
+  .status-live {
+    @apply bg-gov-green;
+    box-shadow: 0 0 8px var(--gov-green);
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+  
+  .status-critical {
+    @apply bg-gov-red;
+    box-shadow: 0 0 8px var(--gov-red);
+  }
+  
+  .status-warning {
+    @apply bg-gov-amber;
+    box-shadow: 0 0 6px var(--gov-amber);
+  }
+  
+  .status-normal {
+    @apply bg-gov-blue;
+  }
+  
+  .panel {
+    @apply bg-gov-panel border border-gov-border;
+  }
+  
+  .panel-header {
+    @apply border-b border-gov-border px-3 py-2 flex items-center justify-between;
+    background: linear-gradient(180deg, #141914 0%, #0d100d 100%);
+  }
+  
+  .data-label {
+    @apply text-[10px] uppercase tracking-[0.15em] text-gray-500;
+  }
+  
+  .data-value {
+    @apply text-sm font-semibold;
+  }
+  
+  .tag {
+    @apply text-[9px] font-bold uppercase tracking-wider px-2 py-0.5;
+  }
+  
+  .tag-league {
+    @apply bg-gray-800 text-gray-400;
+  }
+  
+  .tag-live {
+    @apply bg-gov-green text-black;
+  }
+  
+  .tag-final {
+    @apply bg-gray-700 text-gray-400;
+  }
+  
+  .tag-scheduled {
+    @apply bg-gov-blue/20 text-gov-blue;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0c0a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2a2f2a;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3a3f3a;
+}
